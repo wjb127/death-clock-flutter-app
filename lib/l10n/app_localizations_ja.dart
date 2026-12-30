@@ -87,6 +87,48 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quote5 => '時間は戻らない。現在に集中せよ。';
 
   @override
+  String get quote6 => '今日は残りの人生の最初の一日だ。';
+
+  @override
+  String get quote7 => '先延ばしは時間を奪う最も静かな泥棒だ。';
+
+  @override
+  String get quote8 => '今始めれば、1年後の自分が感謝する。';
+
+  @override
+  String get quote9 => '昨日は過ぎ去り、明日はまだ来ない。持っているのは今日だけだ。';
+
+  @override
+  String get quote10 => '小さな実行は完璧な計画に勝る。';
+
+  @override
+  String get quote11 => '忙しいのではなく、大切なことを後回しにしているだけだ。';
+
+  @override
+  String get quote12 => '今日使う時間が10年後の自分を作る。';
+
+  @override
+  String get quote13 => '迷っている間も秒針は止まらない。';
+
+  @override
+  String get quote14 => '一番良い時は昨日、二番目に良い時は今だ。';
+
+  @override
+  String get quote15 => '無駄にした今日は、誰かが切実に願った明日だ。';
+
+  @override
+  String get todayRemaining => '今日の残り時間';
+
+  @override
+  String get yearProgress => '今年の進行率';
+
+  @override
+  String get enableDailyPromptTitle => '毎日3回、時間を意識する通知を受け取りますか？';
+
+  @override
+  String get enableDailyPromptAction => '通知オン';
+
+  @override
   String get notificationMessage1 => '⏰ 残り寿命を確認して目を覚ませ！';
 
   @override

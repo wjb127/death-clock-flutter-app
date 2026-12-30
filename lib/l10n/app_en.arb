@@ -111,6 +111,20 @@
   "@quote5": {
     "description": "Motivational quote 5"
   },
+  "quote6": "Today is the first day of the rest of your life.",
+  "quote7": "Procrastination is the quietest thief of time.",
+  "quote8": "Start now, and your future self will thank you.",
+  "quote9": "Yesterday is gone and tomorrow is not here yet. Today is all we have.",
+  "quote10": "Small action beats a perfect plan.",
+  "quote11": "Being busy is not the same as doing what matters.",
+  "quote12": "How you spend today shapes who you become in ten years.",
+  "quote13": "The clock never stops while you hesitate.",
+  "quote14": "The best time was yesterday. The second best time is now.",
+  "quote15": "The day you wasted today is the tomorrow someone prayed for.",
+  "todayRemaining": "Left Today",
+  "yearProgress": "Year Progress",
+  "enableDailyPromptTitle": "Get gentle reminders 3 times a day?",
+  "enableDailyPromptAction": "Turn On",
   "notificationMessage1": "⏰ Check your remaining life and wake up!",
   "@notificationMessage1": {
     "description": "Notification message 1"

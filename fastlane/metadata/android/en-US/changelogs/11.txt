@@ -1,0 +1,1 @@
+Added Today's Remaining Time and Year Progress cards, expanded quotes to 15, and improved stability and reminders.

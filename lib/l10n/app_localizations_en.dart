@@ -88,6 +88,52 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quote5 => 'Time doesn\'t come back. Focus on the present.';
 
   @override
+  String get quote6 => 'Today is the first day of the rest of your life.';
+
+  @override
+  String get quote7 => 'Procrastination is the quietest thief of time.';
+
+  @override
+  String get quote8 => 'Start now, and your future self will thank you.';
+
+  @override
+  String get quote9 =>
+      'Yesterday is gone and tomorrow is not here yet. Today is all we have.';
+
+  @override
+  String get quote10 => 'Small action beats a perfect plan.';
+
+  @override
+  String get quote11 => 'Being busy is not the same as doing what matters.';
+
+  @override
+  String get quote12 =>
+      'How you spend today shapes who you become in ten years.';
+
+  @override
+  String get quote13 => 'The clock never stops while you hesitate.';
+
+  @override
+  String get quote14 =>
+      'The best time was yesterday. The second best time is now.';
+
+  @override
+  String get quote15 =>
+      'The day you wasted today is the tomorrow someone prayed for.';
+
+  @override
+  String get todayRemaining => 'Left Today';
+
+  @override
+  String get yearProgress => 'Year Progress';
+
+  @override
+  String get enableDailyPromptTitle => 'Get gentle reminders 3 times a day?';
+
+  @override
+  String get enableDailyPromptAction => 'Turn On';
+
+  @override
   String get notificationMessage1 => '⏰ Check your remaining life and wake up!';
 
   @override

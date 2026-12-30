@@ -89,6 +89,52 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zeit kommt nicht zurück. Konzentriere dich auf die Gegenwart.';
 
   @override
+  String get quote6 => 'Heute ist der erste Tag vom Rest deines Lebens.';
+
+  @override
+  String get quote7 => 'Aufschieben ist der leiseste Dieb der Zeit.';
+
+  @override
+  String get quote8 =>
+      'Fang jetzt an, und dein zukünftiges Ich wird es dir danken.';
+
+  @override
+  String get quote9 =>
+      'Gestern ist vorbei und morgen noch nicht da. Nur das Heute zählt.';
+
+  @override
+  String get quote10 => 'Kleine Schritte schlagen den perfekten Plan.';
+
+  @override
+  String get quote11 => 'Beschäftigt zu sein heißt nicht, das Wichtige zu tun.';
+
+  @override
+  String get quote12 => 'Wie du heute deine Zeit nutzt, formt dein Morgen.';
+
+  @override
+  String get quote13 => 'Während du zögerst, bleibt die Uhr nicht stehen.';
+
+  @override
+  String get quote14 => 'Die beste Zeit war gestern. Die zweitbeste ist jetzt.';
+
+  @override
+  String get quote15 =>
+      'Der heute verschwendete Tag ist das Morgen, auf das jemand hoffte.';
+
+  @override
+  String get todayRemaining => 'Heute übrig';
+
+  @override
+  String get yearProgress => 'Jahresfortschritt';
+
+  @override
+  String get enableDailyPromptTitle =>
+      'Täglich 3 sanfte Erinnerungen aktivieren?';
+
+  @override
+  String get enableDailyPromptAction => 'Aktivieren';
+
+  @override
   String get notificationMessage1 =>
       '⏰ Überprüfen Sie Ihre verbleibende Lebenszeit und wachen Sie auf!';
 

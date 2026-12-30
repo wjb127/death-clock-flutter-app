@@ -87,6 +87,48 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quote5 => '시간은 돌아오지 않는다. 현재에 집중하라.';
 
   @override
+  String get quote6 => '오늘 하루는 내 남은 인생의 첫날이다.';
+
+  @override
+  String get quote7 => '미루는 습관은 시간을 훔치는 가장 조용한 도둑이다.';
+
+  @override
+  String get quote8 => '지금 시작하면 1년 뒤의 내가 고마워한다.';
+
+  @override
+  String get quote9 => '어제는 지나갔고 내일은 아직 오지 않았다. 가진 것은 오늘뿐이다.';
+
+  @override
+  String get quote10 => '작은 실행이 완벽한 계획보다 낫다.';
+
+  @override
+  String get quote11 => '바쁜 것이 아니라 중요한 것을 미루고 있을 뿐이다.';
+
+  @override
+  String get quote12 => '오늘 쓴 시간이 10년 뒤의 나를 만든다.';
+
+  @override
+  String get quote13 => '망설이는 사이에도 초침은 멈추지 않는다.';
+
+  @override
+  String get quote14 => '가장 좋은 때는 어제였고, 두 번째로 좋은 때는 지금이다.';
+
+  @override
+  String get quote15 => '당신이 낭비한 오늘은 누군가가 간절히 바라던 내일이다.';
+
+  @override
+  String get todayRemaining => '오늘 남은 시간';
+
+  @override
+  String get yearProgress => '올해 진행률';
+
+  @override
+  String get enableDailyPromptTitle => '매일 3번, 하루를 깨우는 알림을 받아볼까요?';
+
+  @override
+  String get enableDailyPromptAction => '알림 켜기';
+
+  @override
   String get notificationMessage1 => '⏰ 남은 수명을 확인하고 정신차리세요!';
 
   @override

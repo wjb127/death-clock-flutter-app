@@ -57,6 +57,8 @@ android/key.properties
 
 # 로컬 설정 파일
 android/local.properties
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
 
 # 키스토어 정보 파일
 keystore_info*.txt

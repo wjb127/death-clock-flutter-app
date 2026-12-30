@@ -8,11 +8,15 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'dart:math';
 import 'dart:async';
 import 'notification_service.dart';
+import 'analytics_service.dart';
 import 'ad_helper.dart';
 import 'l10n/app_localizations.dart';
+
+final Completer<void> _adsInitCompleter = Completer<void>();
 
 // 앱 진입점 - 알림 서비스 및 애드몹 초기화 후 앱 실행
 void main() async {
@@ -34,6 +38,9 @@ void main() async {
 // 서비스들을 백그라운드에서 초기화
 void _initializeServices() async {
   try {
+    // Firebase Analytics 초기화
+    await AnalyticsService.initialize();
+
     // 푸시 알림 서비스 초기화 (안전하게)
     try {
       await NotificationService.initialize();
@@ -48,9 +55,16 @@ void _initializeServices() async {
       print('AdMob 초기화 완료');
     } catch (e) {
       print('AdMob 초기화 실패: $e');
+    } finally {
+      if (!_adsInitCompleter.isCompleted) {
+        _adsInitCompleter.complete();
+      }
     }
   } catch (e) {
     print('서비스 초기화 중 전체 오류: $e');
+    if (!_adsInitCompleter.isCompleted) {
+      _adsInitCompleter.complete();
+    }
   }
 }
 
@@ -107,6 +121,11 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
   // 애드몹 전면광고 관련 변수
   InterstitialAd? _interstitialAd;
   bool _isInterstitialAdReady = false;
+  static const int _interstitialCooldownSec = 3600; // 60분 빈도 제한
+  bool _pendingReturnInterstitial = false;
+  bool _shownInterstitialThisSession = false;
+  int _launchCount = 0;
+  bool _notifBannerDismissed = false;
   
   // 애드몹 배너광고 관련 변수
   BannerAd? _bannerAd;
@@ -117,7 +136,7 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
   late int selectedMonth; // 선택된 월
   late int selectedDay; // 선택된 일
 
-  // 다국어 지원 명언 목록을 반환하는 함수
+  // 다국어 지원 명언 목록을 반환하는 함수 (15편)
   List<String> getMotivationalQuotes(AppLocalizations l10n) {
     return [
       l10n.quote1,
@@ -125,6 +144,16 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
       l10n.quote3,
       l10n.quote4,
       l10n.quote5,
+      l10n.quote6,
+      l10n.quote7,
+      l10n.quote8,
+      l10n.quote9,
+      l10n.quote10,
+      l10n.quote11,
+      l10n.quote12,
+      l10n.quote13,
+      l10n.quote14,
+      l10n.quote15,
     ];
   }
 
@@ -132,28 +161,99 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
   void initState() {
     super.initState();
     try {
-      // 현재 날짜로 초기값 설정
+      // 현재 날짜로 초기값 설정 + 날짜별 기본 명언 인덱스
       final now = DateTime.now();
       selectedYear = now.year;
       selectedMonth = now.month;
       selectedDay = now.day;
+      currentQuoteIndex = (now.year * 366 + now.month * 31 + now.day) % 15;
       
-      // 기본 설정 로드 (생일 포함)
-      _loadNotificationSettings();
-      _loadSavedBirthDate(); // 저장된 생일 로드 추가
+      // 기본 설정·실행 횟수·저장된 생일 로드
+      _initUserSession();
       
-      // 권한 요청은 지연 실행
-      Future.delayed(const Duration(seconds: 1), () {
-        _checkAndRequestNotificationPermission();
-      });
-      
-      // 광고 로드는 더 지연 실행 (앱이 안정화된 후)
-      Future.delayed(const Duration(seconds: 3), () {
-        _loadInterstitialAd();
+      // AdMob 초기화 완료 즉시 배너·전면 프리로드 (기존 3초 지연 제거)
+      _adsInitCompleter.future.then((_) {
+        if (!mounted) return;
         _loadBannerAd();
+        _loadInterstitialAd();
       });
     } catch (e) {
       print('초기화 중 오류 발생: $e');
+    }
+  }
+
+  Future<void> _initUserSession() async {
+    await _loadNotificationSettings();
+    await _loadSavedBirthDate();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final count = (prefs.getInt('launch_count') ?? 0) + 1;
+      await prefs.setInt('launch_count', count);
+      final dismissed = prefs.getBool('notif_banner_dismissed') ?? false;
+      final lastInterMs = prefs.getInt('last_interstitial_ms') ?? 0;
+      final nowMs = DateTime.now().millisecondsSinceEpoch;
+      final cooldownPassed = (nowMs - lastInterMs) >= _interstitialCooldownSec * 1000;
+
+      if (mounted) {
+        setState(() {
+          _launchCount = count;
+          _notifBannerDismissed = dismissed;
+        });
+      }
+
+      // 재방문(2회 이상 실행) + 생일 저장됨 + 60분 쿨다운 통과 시 전면광고 표시 예약
+      if (count >= 2 && selectedBirthDate != null && cooldownPassed) {
+        _pendingReturnInterstitial = true;
+        if (_isInterstitialAdReady) {
+          _tryShowInterstitial(trigger: 'returning_open');
+        }
+      } else if (count >= 3) {
+        // 전면광고가 안 뜨는 재방문 3회차 이상에서 인앱 리뷰 요청
+        _maybeRequestReview(trigger: 'launch_3');
+      }
+
+      await AnalyticsService.log('app_open', {
+        'launch_count': count,
+        'has_birthday': selectedBirthDate != null ? 1 : 0,
+        'notif_enabled': notificationsEnabled ? 1 : 0,
+      });
+    } catch (e) {
+      print('세션 초기화 실패: $e');
+    }
+  }
+
+  Future<void> _maybeRequestReview({required String trigger}) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool('review_requested') == true) return;
+      final inAppReview = InAppReview.instance;
+      if (await inAppReview.isAvailable()) {
+        await prefs.setBool('review_requested', true);
+        await AnalyticsService.log('review_requested', {
+          'trigger': trigger,
+          'launch_count': _launchCount,
+        });
+        await inAppReview.requestReview();
+      }
+    } catch (e) {
+      print('인앱 리뷰 요청 실패: $e');
+    }
+  }
+
+  Future<bool> _tryShowInterstitial({required String trigger}) async {
+    if (!_isInterstitialAdReady || _interstitialAd == null) return false;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final lastMs = prefs.getInt('last_interstitial_ms') ?? 0;
+      final nowMs = DateTime.now().millisecondsSinceEpoch;
+      if ((nowMs - lastMs) < _interstitialCooldownSec * 1000) return false;
+      await prefs.setInt('last_interstitial_ms', nowMs);
+      _pendingReturnInterstitial = false;
+      _shownInterstitialThisSession = true;
+      _showInterstitialAd(trigger: trigger);
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
@@ -219,15 +319,6 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
       print('생일 저장됨: $birthDate');
     } catch (e) {
       print('생일 저장 실패: $e');
-    }
-  }
-
-  // === 알림 권한 확인 및 요청 ===
-  Future<void> _checkAndRequestNotificationPermission() async {
-    try {
-      await NotificationService.requestPermissions();
-    } catch (e) {
-      print('알림 권한 요청 실패: $e');
     }
   }
 
@@ -338,10 +429,14 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
                 ),
                 ElevatedButton(
                   onPressed: () async {
+                    final isChange = selectedBirthDate != null;
                     final newBirthDate = DateTime(selectedYear, selectedMonth, selectedDay);
                     
                     // 생일 저장
                     await _saveBirthDate(newBirthDate);
+                    await AnalyticsService.log('birthday_set', {
+                      'is_change': isChange ? 1 : 0,
+                    });
                     
                     setState(() {
                       selectedBirthDate = newBirthDate;
@@ -435,6 +530,10 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
                           // 메인 화면 상태도 업데이트
                           setState(() {
                             this.notificationsEnabled = value;
+                          });
+                          await AnalyticsService.log('notif_toggled', {
+                            'enabled': value ? 1 : 0,
+                            'source': 'settings',
                           });
                         },
                         activeColor: Colors.red,
@@ -531,12 +630,16 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
               _interstitialAd = ad;
               _isInterstitialAdReady = true;
               _interstitialAd!.setImmersiveMode(true);
+              if (_pendingReturnInterstitial) {
+                _tryShowInterstitial(trigger: 'returning_open');
+              }
             }
           },
           onAdFailedToLoad: (err) {
             print('❌ 전면광고 로드 실패: ${err.message}');
             print('🔍 오류 코드: ${err.code}');
             print('🔍 오류 도메인: ${err.domain}');
+            AnalyticsService.log('ad_interstitial_failed', {'code': err.code});
             if (mounted) {
               _isInterstitialAdReady = false;
               // 30초 후 재시도
@@ -556,7 +659,7 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
   }
 
   // === 전면광고 표시 ===
-  void _showInterstitialAd() {
+  void _showInterstitialAd({String trigger = 'unknown'}) {
     print('🎬 전면광고 표시 시도...');
     print('📊 광고 준비 상태: $_isInterstitialAdReady');
     print('📊 광고 객체 존재: ${_interstitialAd != null}');
@@ -570,11 +673,13 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
         },
         onAdFailedToShowFullScreenContent: (ad, err) {
           print('❌ 전면광고 표시 실패: ${err.message}');
+          AnalyticsService.log('ad_interstitial_failed', {'code': err.code});
           ad.dispose();
           _loadInterstitialAd();
         },
         onAdShowedFullScreenContent: (ad) {
           print('✅ 전면광고 표시 성공!');
+          AnalyticsService.log('ad_interstitial_shown', {'trigger': trigger});
         },
       );
       
@@ -641,6 +746,7 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
         listener: BannerAdListener(
           onAdLoaded: (ad) {
             print('✅ 배너광고 로드 완료!');
+            AnalyticsService.log('ad_banner_loaded');
             if (mounted) {
               setState(() {
                 _isBannerAdReady = true;
@@ -651,6 +757,7 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
             print('❌ 배너광고 로드 실패: ${err.message}');
             print('🔍 오류 코드: ${err.code}');
             print('🔍 오류 도메인: ${err.domain}');
+            AnalyticsService.log('ad_banner_failed', {'code': err.code});
             ad.dispose();
             if (mounted) {
               _isBannerAdReady = false;
@@ -762,6 +869,10 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
                             _calculateRemainingLife();
                             _startTimer();
                           });
+                          AnalyticsService.log('stats_viewed', {'source': 'button'});
+                          if (_launchCount >= 2) {
+                            _tryShowInterstitial(trigger: 'view_stats');
+                          }
                         },
                         icon: const Icon(Icons.visibility, color: Colors.white),
                         label: Text(
@@ -868,18 +979,166 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
                     ],
                   ),
                 ),
+
+                const SizedBox(height: 16),
+
+                // === 오늘 남은 시간 & 올해 진행률 미니 카드 (매일 재방문 동기) ===
+                Builder(
+                  builder: (context) {
+                    final now = DateTime.now();
+                    final endOfDay = DateTime(now.year, now.month, now.day, 23, 59, 59);
+                    final secLeftToday = max(0, endOfDay.difference(now).inSeconds);
+                    final hLeft = (secLeftToday ~/ 3600).toString().padLeft(2, '0');
+                    final mLeft = ((secLeftToday % 3600) ~/ 60).toString().padLeft(2, '0');
+                    final sLeft = (secLeftToday % 60).toString().padLeft(2, '0');
+                    final startOfYear = DateTime(now.year, 1, 1);
+                    final nextYear = DateTime(now.year + 1, 1, 1);
+                    final yearPct = (now.difference(startOfYear).inSeconds /
+                            nextYear.difference(startOfYear).inSeconds *
+                            100)
+                        .clamp(0.0, 100.0);
+                    return Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+                            decoration: BoxDecoration(
+                              color: Colors.grey[900],
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(color: Colors.white12),
+                            ),
+                            child: Column(
+                              children: [
+                                Text(
+                                  l10n.todayRemaining,
+                                  style: const TextStyle(color: Colors.white60, fontSize: 12),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  '$hLeft:$mLeft:$sLeft',
+                                  style: const TextStyle(
+                                    color: Colors.orangeAccent,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 1.0,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+                            decoration: BoxDecoration(
+                              color: Colors.grey[900],
+                              borderRadius: BorderRadius.circular(14),
+                              border: Border.all(color: Colors.white12),
+                            ),
+                            child: Column(
+                              children: [
+                                Text(
+                                  l10n.yearProgress,
+                                  style: const TextStyle(color: Colors.white60, fontSize: 12),
+                                ),
+                                const SizedBox(height: 6),
+                                Text(
+                                  '${yearPct.toStringAsFixed(1)}%',
+                                  style: const TextStyle(
+                                    color: Colors.lightBlueAccent,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+
+                // === 원탭 알림 켜기 배너 (알림 꺼져 있을 때만 표시, 닫기 가능) ===
+                if (!notificationsEnabled && !_notifBannerDismissed) ...[
+                  const SizedBox(height: 16),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: Colors.amber[900]?.withOpacity(0.25),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: Colors.amber[700]!),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(Icons.notifications_active, color: Colors.amber, size: 20),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            l10n.enableDailyPromptTitle,
+                            style: const TextStyle(color: Colors.white, fontSize: 13),
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () async {
+                            await NotificationService.requestPermissions();
+                            await NotificationService.scheduleDaily(l10n);
+                            final prefs = await SharedPreferences.getInstance();
+                            await prefs.setBool('notifications_enabled', true);
+                            await AnalyticsService.log('notif_toggled', {
+                              'enabled': 1,
+                              'source': 'banner_cta',
+                            });
+                            if (mounted) {
+                              setState(() {
+                                notificationsEnabled = true;
+                              });
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(l10n.notificationEnabled),
+                                  backgroundColor: Colors.green,
+                                ),
+                              );
+                            }
+                          },
+                          child: Text(
+                            l10n.enableDailyPromptAction,
+                            style: const TextStyle(color: Colors.amber, fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(Icons.close, color: Colors.white54, size: 18),
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                          onPressed: () async {
+                            final prefs = await SharedPreferences.getInstance();
+                            await prefs.setBool('notif_banner_dismissed', true);
+                            if (mounted) {
+                              setState(() {
+                                _notifBannerDismissed = true;
+                              });
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
                 
-                const SizedBox(height: 30),
+                const SizedBox(height: 24),
                 
                 // 공유 버튼
                 Container(
                   width: double.infinity,
                   child: ElevatedButton.icon(
-                    onPressed: () {
+                    onPressed: () async {
+                      AnalyticsService.log('share_clicked');
                       _shareLifeStats();
-                      // 공유 시 전면광고 표시 (광고가 준비된 경우에만)
-                      if (_isInterstitialAdReady && _interstitialAd != null && Random().nextBool()) {
-                        _showInterstitialAd();
+                      final shown = await _tryShowInterstitial(trigger: 'share');
+                      if (!shown && !_shownInterstitialThisSession) {
+                        _maybeRequestReview(trigger: 'share');
                       }
                     },
                     icon: const Icon(Icons.share, color: Colors.white),
@@ -930,9 +1189,11 @@ class _DeathClockHomePageState extends State<DeathClockHomePage> {
                         const SizedBox(height: 15),
                         ElevatedButton(
                           onPressed: () {
+                            final next = (currentQuoteIndex + 1 + Random().nextInt(motivationalQuotes.length - 1)) % motivationalQuotes.length;
                             setState(() {
-                              currentQuoteIndex = Random().nextInt(motivationalQuotes.length);
+                              currentQuoteIndex = next;
                             });
+                            AnalyticsService.log('quote_tapped', {'index': next});
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.blue[700],

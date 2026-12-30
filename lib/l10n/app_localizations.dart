@@ -253,6 +253,90 @@ abstract class AppLocalizations {
   /// **'Time doesn\'t come back. Focus on the present.'**
   String get quote5;
 
+  /// No description provided for @quote6.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is the first day of the rest of your life.'**
+  String get quote6;
+
+  /// No description provided for @quote7.
+  ///
+  /// In en, this message translates to:
+  /// **'Procrastination is the quietest thief of time.'**
+  String get quote7;
+
+  /// No description provided for @quote8.
+  ///
+  /// In en, this message translates to:
+  /// **'Start now, and your future self will thank you.'**
+  String get quote8;
+
+  /// No description provided for @quote9.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday is gone and tomorrow is not here yet. Today is all we have.'**
+  String get quote9;
+
+  /// No description provided for @quote10.
+  ///
+  /// In en, this message translates to:
+  /// **'Small action beats a perfect plan.'**
+  String get quote10;
+
+  /// No description provided for @quote11.
+  ///
+  /// In en, this message translates to:
+  /// **'Being busy is not the same as doing what matters.'**
+  String get quote11;
+
+  /// No description provided for @quote12.
+  ///
+  /// In en, this message translates to:
+  /// **'How you spend today shapes who you become in ten years.'**
+  String get quote12;
+
+  /// No description provided for @quote13.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock never stops while you hesitate.'**
+  String get quote13;
+
+  /// No description provided for @quote14.
+  ///
+  /// In en, this message translates to:
+  /// **'The best time was yesterday. The second best time is now.'**
+  String get quote14;
+
+  /// No description provided for @quote15.
+  ///
+  /// In en, this message translates to:
+  /// **'The day you wasted today is the tomorrow someone prayed for.'**
+  String get quote15;
+
+  /// No description provided for @todayRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Left Today'**
+  String get todayRemaining;
+
+  /// No description provided for @yearProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Year Progress'**
+  String get yearProgress;
+
+  /// No description provided for @enableDailyPromptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get gentle reminders 3 times a day?'**
+  String get enableDailyPromptTitle;
+
+  /// No description provided for @enableDailyPromptAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn On'**
+  String get enableDailyPromptAction;
+
   /// Notification message 1
   ///
   /// In en, this message translates to:
