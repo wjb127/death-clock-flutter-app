@@ -69,3 +69,11 @@ vercel deploy --prod --yes && vercel alias set <배포 URL> lifetimer-app.vercel
 ## 앱 범위 원칙
 
 단순함이 핵심. 건강 설문 예측·공포 연출·구독·플래너 확장은 넣지 않는다. 같은 계정에 유사 death clock 앱 추가 출시 금지(4.3(b)).
+
+## 1.1.0 구조 (2027-01-01)
+- `lib/life_math.dart` 계산, `life_theme.dart` 테마 6종, `life_hero.dart` 테마별 첫 화면, `home_page.dart` 홈, `settings_page.dart` 설정·테마 고르기, `share_sheet.dart` 이미지 공유·가족 생일, `ads.dart` 광고·동의, `app_state.dart` 저장값.
+- 문구(arb)를 바꾸면 `python3 tool/build_fonts.py <원본 글꼴 폴더>` 로 글꼴을 다시 만든다. 빠뜨리면 새 글자가 다른 글꼴로 보인다.
+- 기기 없이 화면 보기: `ICONS=<MaterialIcons 경로> OUT=<폴더> LANGS=ko,en flutter test tool/preview_test.dart`
+- 예약 알림 수신부(AndroidManifest)와 `proguard-rules.pro` 를 지우지 않는다. 1.0.9 까지는 수신부가 없어 예약 알림이 울리지 않았다.
+- 홈 화면 위젯은 `LifeWidgetProvider.kt`. 색과 계산은 다트 쪽과 같은 값을 따로 적었으니 같이 고친다.
+- 앱을 여는 순간의 전면광고는 넣지 않는다(애드몹 금지 사례). 전면광고는 공유 뒤 60분에 1번만.

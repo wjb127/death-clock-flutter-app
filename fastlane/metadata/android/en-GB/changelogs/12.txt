@@ -1,0 +1,5 @@
+• Choose from six themes
+• New home screen widget
+• Fixed reminders that did not arrive. You can now pick the times
+• Milestone reminders, family birthdays and image sharing
+• Removed the full-screen ad when opening the app

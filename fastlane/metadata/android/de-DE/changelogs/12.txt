@@ -1,0 +1,5 @@
+• Sechs Designs zur Auswahl
+• Neues Widget für den Startbildschirm
+• Fehler behoben: Erinnerungen kamen nicht an. Die Uhrzeiten sind jetzt frei wählbar
+• Meilensteine, Familiengeburtstage und Teilen als Bild
+• Keine Vollbildwerbung mehr beim Öffnen der App

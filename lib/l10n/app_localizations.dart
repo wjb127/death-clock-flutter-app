@@ -108,12 +108,6 @@ abstract class AppLocalizations {
   /// **'Life Timer'**
   String get appTitle;
 
-  /// The subtitle of the application
-  ///
-  /// In en, this message translates to:
-  /// **'Life Timer'**
-  String get appSubtitle;
-
   /// Settings menu title
   ///
   /// In en, this message translates to:
@@ -180,18 +174,6 @@ abstract class AppLocalizations {
   /// **' sec'**
   String get seconds;
 
-  /// Daily notifications setting
-  ///
-  /// In en, this message translates to:
-  /// **'3 Daily Notifications (8AM, 1PM, 6PM)'**
-  String get dailyNotifications;
-
-  /// Message when notifications are enabled
-  ///
-  /// In en, this message translates to:
-  /// **'Daily notifications set for 8AM, 1PM, and 6PM! 🔔'**
-  String get notificationEnabled;
-
   /// Message when notifications are disabled
   ///
   /// In en, this message translates to:
@@ -201,7 +183,7 @@ abstract class AppLocalizations {
   /// Button to share life statistics
   ///
   /// In en, this message translates to:
-  /// **'Share Life Stats'**
+  /// **'Share'**
   String get shareLifeStats;
 
   /// Button to view another motivational quote
@@ -209,12 +191,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View Other Quote'**
   String get viewOtherQuote;
-
-  /// Label for birthday
-  ///
-  /// In en, this message translates to:
-  /// **'Birthday'**
-  String get birthday;
 
   /// Message template for sharing
   ///
@@ -328,7 +304,7 @@ abstract class AppLocalizations {
   /// No description provided for @enableDailyPromptTitle.
   ///
   /// In en, this message translates to:
-  /// **'Get gentle reminders 3 times a day?'**
+  /// **'Get one reminder about your time each day?'**
   String get enableDailyPromptTitle;
 
   /// No description provided for @enableDailyPromptAction.
@@ -337,71 +313,437 @@ abstract class AppLocalizations {
   /// **'Turn On'**
   String get enableDailyPromptAction;
 
-  /// Notification message 1
-  ///
-  /// In en, this message translates to:
-  /// **'⏰ Check your remaining life and wake up!'**
-  String get notificationMessage1;
-
-  /// Notification message 2
-  ///
-  /// In en, this message translates to:
-  /// **'💀 Time doesn\'t wait. Check now!'**
-  String get notificationMessage2;
-
-  /// Notification message 3
-  ///
-  /// In en, this message translates to:
-  /// **'⚡ Every moment is precious. Check your remaining time!'**
-  String get notificationMessage3;
-
-  /// Notification message 4
-  ///
-  /// In en, this message translates to:
-  /// **'🔥 Life is short. Make today meaningful!'**
-  String get notificationMessage4;
-
-  /// Notification message 5
-  ///
-  /// In en, this message translates to:
-  /// **'💎 Time is your most precious asset. Check it!'**
-  String get notificationMessage5;
-
-  /// Notification message 6
-  ///
-  /// In en, this message translates to:
-  /// **'🚀 Run towards your goals. Check your remaining time!'**
-  String get notificationMessage6;
-
-  /// Notification message 7
-  ///
-  /// In en, this message translates to:
-  /// **'⭐ Cherish today too! Check your life timer'**
-  String get notificationMessage7;
-
-  /// Notification message 8
-  ///
-  /// In en, this message translates to:
-  /// **'🎯 First step of time management: Check remaining life'**
-  String get notificationMessage8;
-
-  /// Button to change the selected birthday
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get change;
-
-  /// Button to reveal the remaining life countdown
-  ///
-  /// In en, this message translates to:
-  /// **'Show remaining time'**
-  String get showRemainingLife;
-
   /// Close button for dialogs
   ///
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
+
+  /// No description provided for @weeksLeftBig.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} weeks left'**
+  String weeksLeftBig(String n);
+
+  /// No description provided for @weeksLivedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} weeks lived so far'**
+  String weeksLivedSub(String n);
+
+  /// No description provided for @yearDaysBig.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days left'**
+  String yearDaysBig(String n);
+
+  /// No description provided for @dotIsDay.
+  ///
+  /// In en, this message translates to:
+  /// **'One dot is one day'**
+  String get dotIsDay;
+
+  /// No description provided for @todayBig.
+  ///
+  /// In en, this message translates to:
+  /// **'{h}h {m}m left'**
+  String todayBig(String h, String m);
+
+  /// No description provided for @dotIsTenMin.
+  ///
+  /// In en, this message translates to:
+  /// **'One dot is 10 minutes'**
+  String get dotIsTenMin;
+
+  /// No description provided for @tabLife.
+  ///
+  /// In en, this message translates to:
+  /// **'Life'**
+  String get tabLife;
+
+  /// No description provided for @tabYear.
+  ///
+  /// In en, this message translates to:
+  /// **'This year'**
+  String get tabYear;
+
+  /// No description provided for @tabToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get tabToday;
+
+  /// No description provided for @age0.
+  ///
+  /// In en, this message translates to:
+  /// **'Age 0'**
+  String get age0;
+
+  /// No description provided for @age100.
+  ///
+  /// In en, this message translates to:
+  /// **'Age 100'**
+  String get age100;
+
+  /// No description provided for @jan1.
+  ///
+  /// In en, this message translates to:
+  /// **'Jan 1'**
+  String get jan1;
+
+  /// No description provided for @dec31.
+  ///
+  /// In en, this message translates to:
+  /// **'Dec 31'**
+  String get dec31;
+
+  /// No description provided for @unitDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'days left'**
+  String get unitDaysLeft;
+
+  /// No description provided for @unitHoursLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'hours left'**
+  String get unitHoursLeft;
+
+  /// No description provided for @unitMinutesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'minutes left'**
+  String get unitMinutesLeft;
+
+  /// No description provided for @tapToChangeUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the number to change units'**
+  String get tapToChangeUnit;
+
+  /// No description provided for @dayAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'If life were one day'**
+  String get dayAsk;
+
+  /// No description provided for @dayDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'age {age} is before dawn'**
+  String dayDawn(String age);
+
+  /// No description provided for @dayMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'age {age} is the morning'**
+  String dayMorning(String age);
+
+  /// No description provided for @dayAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'age {age} is the afternoon'**
+  String dayAfternoon(String age);
+
+  /// No description provided for @dayEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'age {age} is the evening'**
+  String dayEvening(String age);
+
+  /// No description provided for @bornLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Born'**
+  String get bornLabel;
+
+  /// No description provided for @timeLeftLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Time left'**
+  String get timeLeftLabel;
+
+  /// No description provided for @until100.
+  ///
+  /// In en, this message translates to:
+  /// **'Until age 100'**
+  String get until100;
+
+  /// No description provided for @departed.
+  ///
+  /// In en, this message translates to:
+  /// **'Departed {date}'**
+  String departed(String date);
+
+  /// No description provided for @untilMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Until midnight'**
+  String get untilMidnight;
+
+  /// No description provided for @ringsBig.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} more rings\ncan still grow'**
+  String ringsBig(String n);
+
+  /// No description provided for @over100.
+  ///
+  /// In en, this message translates to:
+  /// **'Beyond 100 years'**
+  String get over100;
+
+  /// No description provided for @themeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a theme'**
+  String get themeTitle;
+
+  /// No description provided for @themeDots.
+  ///
+  /// In en, this message translates to:
+  /// **'Black and red'**
+  String get themeDots;
+
+  /// No description provided for @themeRed.
+  ///
+  /// In en, this message translates to:
+  /// **'All red'**
+  String get themeRed;
+
+  /// No description provided for @themeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Life as a day'**
+  String get themeDay;
+
+  /// No description provided for @themeBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Departure board'**
+  String get themeBoard;
+
+  /// No description provided for @themeRings.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree rings'**
+  String get themeRings;
+
+  /// No description provided for @themePaper.
+  ///
+  /// In en, this message translates to:
+  /// **'White paper'**
+  String get themePaper;
+
+  /// No description provided for @startSub.
+  ///
+  /// In en, this message translates to:
+  /// **'See the time left until age 100. Your birthday stays on this phone.'**
+  String get startSub;
+
+  /// No description provided for @startButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter birthday'**
+  String get startButton;
+
+  /// No description provided for @changeBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Change birthday'**
+  String get changeBirthday;
+
+  /// No description provided for @futureDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date that is not in the future'**
+  String get futureDate;
+
+  /// No description provided for @nextMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Next milestone'**
+  String get nextMilestone;
+
+  /// No description provided for @milestoneDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n} of your life'**
+  String milestoneDays(String n);
+
+  /// No description provided for @milestoneWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'Week {n} of your life'**
+  String milestoneWeeks(String n);
+
+  /// No description provided for @inDays.
+  ///
+  /// In en, this message translates to:
+  /// **'in {n} days'**
+  String inDays(String n);
+
+  /// No description provided for @tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'tomorrow'**
+  String get tomorrow;
+
+  /// No description provided for @familyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a family birthday'**
+  String get familyTitle;
+
+  /// No description provided for @familySub.
+  ///
+  /// In en, this message translates to:
+  /// **'This birthday is not saved'**
+  String get familySub;
+
+  /// No description provided for @otherBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another'**
+  String get otherBirthday;
+
+  /// No description provided for @shareAsImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as image'**
+  String get shareAsImage;
+
+  /// No description provided for @shareAsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as text'**
+  String get shareAsText;
+
+  /// No description provided for @shareCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'I counted the time I have left.\n{link}'**
+  String shareCaption(String link);
+
+  /// No description provided for @notifSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get notifSetting;
+
+  /// No description provided for @notifTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder times'**
+  String get notifTimes;
+
+  /// No description provided for @notifAddTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a time'**
+  String get notifAddTime;
+
+  /// No description provided for @notifRemoveTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this time'**
+  String get notifRemoveTime;
+
+  /// No description provided for @notifOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder is on'**
+  String get notifOn;
+
+  /// No description provided for @notifDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications for this app in your phone settings'**
+  String get notifDenied;
+
+  /// No description provided for @notifYearPct.
+  ///
+  /// In en, this message translates to:
+  /// **'{n}% of this year has passed'**
+  String notifYearPct(String n);
+
+  /// No description provided for @notifDaysLived.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is day {n} of your life'**
+  String notifDaysLived(String n);
+
+  /// No description provided for @notifYearLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days left this year'**
+  String notifYearLeft(String n);
+
+  /// No description provided for @notifTo100.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days until age 100'**
+  String notifTo100(String n);
+
+  /// No description provided for @notifMonthLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days left this month'**
+  String notifMonthLeft(String n);
+
+  /// No description provided for @notifMilestoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today: {what}'**
+  String notifMilestoneToday(String what);
+
+  /// No description provided for @notifMilestoneSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: {what}'**
+  String notifMilestoneSoon(String what);
+
+  /// No description provided for @widgetAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add home screen widget'**
+  String get widgetAdd;
+
+  /// No description provided for @widgetSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The days left update every day'**
+  String get widgetSub;
+
+  /// No description provided for @widgetManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press your home screen and pick this app under Widgets'**
+  String get widgetManual;
+
+  /// No description provided for @analyticsSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Send usage data'**
+  String get analyticsSetting;
+
+  /// No description provided for @analyticsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only to improve the app. Your birthday is never sent.'**
+  String get analyticsSub;
+
+  /// No description provided for @adPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy choices'**
+  String get adPrivacy;
+
+  /// No description provided for @licenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source licenses'**
+  String get licenses;
 }
 
 class _AppLocalizationsDelegate

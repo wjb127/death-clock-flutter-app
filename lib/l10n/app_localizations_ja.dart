@@ -12,9 +12,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get appTitle => '寿命計算機';
 
   @override
-  String get appSubtitle => '寿命計算機';
-
-  @override
   String get settings => '設定';
 
   @override
@@ -48,22 +45,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get seconds => '秒';
 
   @override
-  String get dailyNotifications => '毎日通知';
-
-  @override
-  String get notificationEnabled => '毎朝8時に通知が設定されました！🔔';
-
-  @override
   String get notificationDisabled => '通知が無効になりました。';
 
   @override
-  String get shareLifeStats => '寿命をシェア';
+  String get shareLifeStats => 'シェア';
 
   @override
   String get viewOtherQuote => '他の名言を見る';
-
-  @override
-  String get birthday => '誕生日';
 
   @override
   String shareMessage(String birthday, String remainingTime, String progress,
@@ -123,41 +111,266 @@ class AppLocalizationsJa extends AppLocalizations {
   String get yearProgress => '今年の進行率';
 
   @override
-  String get enableDailyPromptTitle => '毎日3回、時間を意識する通知を受け取りますか？';
+  String get enableDailyPromptTitle => '1日1回、あなたの時間をお知らせしましょうか？';
 
   @override
   String get enableDailyPromptAction => '通知オン';
 
   @override
-  String get notificationMessage1 => '⏰ 残り寿命を確認して目を覚ませ！';
-
-  @override
-  String get notificationMessage2 => '💀 時間は待ってくれません。今すぐ確認を！';
-
-  @override
-  String get notificationMessage3 => '⚡ すべての瞬間が貴重です。残り時間をチェック！';
-
-  @override
-  String get notificationMessage4 => '🔥 人生は短い。今日も意味のある一日を！';
-
-  @override
-  String get notificationMessage5 => '💎 時間は最も貴重な資産です。確認してみて！';
-
-  @override
-  String get notificationMessage6 => '🚀 目標に向かって走れ。残り時間を確認！';
-
-  @override
-  String get notificationMessage7 => '⭐ 今日も大切に！寿命チェックしに行こう';
-
-  @override
-  String get notificationMessage8 => '🎯 時間管理の第一歩、残り寿命の確認';
-
-  @override
-  String get change => '変更';
-
-  @override
-  String get showRemainingLife => '残りの時間を見る';
-
-  @override
   String get close => '閉じる';
+
+  @override
+  String weeksLeftBig(String n) {
+    return 'あと$n週';
+  }
+
+  @override
+  String weeksLivedSub(String n) {
+    return 'これまで$n週を生きました';
+  }
+
+  @override
+  String yearDaysBig(String n) {
+    return 'あと$n日';
+  }
+
+  @override
+  String get dotIsDay => '点ひとつが1日です';
+
+  @override
+  String todayBig(String h, String m) {
+    return 'あと$h時間$m分';
+  }
+
+  @override
+  String get dotIsTenMin => '点ひとつが10分です';
+
+  @override
+  String get tabLife => '人生';
+
+  @override
+  String get tabYear => '今年';
+
+  @override
+  String get tabToday => '今日';
+
+  @override
+  String get age0 => '0歳';
+
+  @override
+  String get age100 => '100歳';
+
+  @override
+  String get jan1 => '1月1日';
+
+  @override
+  String get dec31 => '12月31日';
+
+  @override
+  String get unitDaysLeft => '日 残っている';
+
+  @override
+  String get unitHoursLeft => '時間 残っている';
+
+  @override
+  String get unitMinutesLeft => '分 残っている';
+
+  @override
+  String get tapToChangeUnit => '数字を押すと単位が変わります';
+
+  @override
+  String get dayAsk => '人生を1日にたとえると';
+
+  @override
+  String dayDawn(String age) {
+    return '$age歳は明け方です';
+  }
+
+  @override
+  String dayMorning(String age) {
+    return '$age歳は午前です';
+  }
+
+  @override
+  String dayAfternoon(String age) {
+    return '$age歳は午後です';
+  }
+
+  @override
+  String dayEvening(String age) {
+    return '$age歳は夜です';
+  }
+
+  @override
+  String get bornLabel => '生まれた日';
+
+  @override
+  String get timeLeftLabel => '残り時間';
+
+  @override
+  String get until100 => '100歳まで';
+
+  @override
+  String departed(String date) {
+    return '$date 出発';
+  }
+
+  @override
+  String get untilMidnight => '今日の24時まで';
+
+  @override
+  String ringsBig(String n) {
+    return 'あと$n本の年輪が\n育ちます';
+  }
+
+  @override
+  String get over100 => '100年を超えました';
+
+  @override
+  String get themeTitle => 'テーマを選ぶ';
+
+  @override
+  String get themeDots => '黒と赤';
+
+  @override
+  String get themeRed => '赤一色';
+
+  @override
+  String get themeDay => '人生を1日に';
+
+  @override
+  String get themeBoard => '発車標';
+
+  @override
+  String get themeRings => '年輪';
+
+  @override
+  String get themePaper => '白い紙';
+
+  @override
+  String get startSub => '100歳を基準に残り時間を表示します。誕生日はこの端末だけに保存されます。';
+
+  @override
+  String get startButton => '誕生日を入力';
+
+  @override
+  String get changeBirthday => '誕生日を変更';
+
+  @override
+  String get futureDate => '未来の日付は選べません';
+
+  @override
+  String get nextMilestone => '次の記念日';
+
+  @override
+  String milestoneDays(String n) {
+    return '生まれて$n日';
+  }
+
+  @override
+  String milestoneWeeks(String n) {
+    return '生まれて$n週';
+  }
+
+  @override
+  String inDays(String n) {
+    return '$n日後';
+  }
+
+  @override
+  String get tomorrow => '明日';
+
+  @override
+  String get familyTitle => '家族の誕生日で見る';
+
+  @override
+  String get familySub => '入力した誕生日は保存しません';
+
+  @override
+  String get otherBirthday => '別の誕生日';
+
+  @override
+  String get shareAsImage => '画像で送る';
+
+  @override
+  String get shareAsText => 'テキストで送る';
+
+  @override
+  String shareCaption(String link) {
+    return '残りの時間を数えてみました。\n$link';
+  }
+
+  @override
+  String get notifSetting => '毎日の通知';
+
+  @override
+  String get notifTimes => '通知の時刻';
+
+  @override
+  String get notifAddTime => '時刻を追加';
+
+  @override
+  String get notifRemoveTime => 'この時刻を削除';
+
+  @override
+  String get notifOn => '通知をオンにしました';
+
+  @override
+  String get notifDenied => '端末の設定でこのアプリの通知を許可してください';
+
+  @override
+  String notifYearPct(String n) {
+    return '今年の$n%が過ぎました';
+  }
+
+  @override
+  String notifDaysLived(String n) {
+    return '今日で生まれて$n日です';
+  }
+
+  @override
+  String notifYearLeft(String n) {
+    return '今年はあと$n日です';
+  }
+
+  @override
+  String notifTo100(String n) {
+    return '100歳まであと$n日です';
+  }
+
+  @override
+  String notifMonthLeft(String n) {
+    return '今月はあと$n日です';
+  }
+
+  @override
+  String notifMilestoneToday(String what) {
+    return '今日は$whatです';
+  }
+
+  @override
+  String notifMilestoneSoon(String what) {
+    return '明日は$whatです';
+  }
+
+  @override
+  String get widgetAdd => 'ホーム画面にウィジェットを追加';
+
+  @override
+  String get widgetSub => '残りの日数が毎日変わります';
+
+  @override
+  String get widgetManual => 'ホーム画面を長押しし、ウィジェットからこのアプリを選んでください';
+
+  @override
+  String get analyticsSetting => '利用状況を送信';
+
+  @override
+  String get analyticsSub => 'アプリの改善だけに使います。誕生日は送りません。';
+
+  @override
+  String get adPrivacy => '広告のプライバシー設定';
+
+  @override
+  String get licenses => 'オープンソースライセンス';
 }

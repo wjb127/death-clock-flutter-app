@@ -6,8 +6,12 @@ Funktionen
 • Live-Countdown bis 100, sekundengenau
 • Fortschrittsbalken für dein bisheriges Leben
 • Ein kurzer Motivationsgedanke, ein Tippen für den nächsten
-• Optionale Erinnerungen dreimal täglich (8, 13 und 18 Uhr)
-• Countdown mit Freunden teilen
+• Sechs Designs: Schwarz und Rot, eine große Zahl, das Leben als Tag, Abfahrtstafel, Jahresringe, weißes Papier
+• Ein Widget für den Startbildschirm mit deinen verbleibenden Tagen
+• Optionale Erinnerungen, ein- bis dreimal täglich zu deiner Wunschzeit
+• Hinweis vor Meilensteinen wie Tag 10.000
+• Geburtstag der Familie ausprobieren, ohne ihn zu speichern
+• Countdown als Bild im gewählten Design teilen
 
 Warum Menschen Life Timer nutzen
 Wer die Sekunden laufen sieht, überlegt bewusster, wofür er den heutigen Tag nutzt. Ein ruhiges Memento mori – ohne Schwarzmalerei.

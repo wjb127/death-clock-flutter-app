@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Life Timer</string>
-</resources> 
+    <string name="widget_label">Tage bis 100 Jahre</string>
+    <string name="widget_empty">Geburtsdatum eingeben</string>
+    <string name="widget_description">Zeigt täglich die Tage bis 100 Jahre</string>
+</resources>

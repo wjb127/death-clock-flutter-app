@@ -1,206 +1,184 @@
-// 푸시 알림 서비스
-// 하루 3번(아침·점심·저녁) 동기부여 메시지를 기기 로컬 시간 기준으로 보낸다.
+// 로컬 알림. 사용자가 고른 시각(하루 1~3번)에 내 숫자가 든 문구를 보낸다.
+// 앞으로 14일 치를 서로 다른 문구로 예약하고, 그 뒤로는 주 1번만 잡아 둔다.
+// 앱을 열면 처음부터 다시 채운다.
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:timezone/timezone.dart' as tz;
+import 'package:intl/intl.dart' show NumberFormat;
 import 'package:timezone/data/latest.dart' as tz;
-import 'dart:math';
+import 'package:timezone/timezone.dart' as tz;
+
 import 'l10n/app_localizations.dart';
+import 'life_math.dart';
 
-/// 알림을 띄울 시각(기기 로컬 기준 24시간제).
-const List<int> kNotificationHours = <int>[8, 13, 18];
+const int kDailyDays = 14;
+const int kWeeklyCount = 8;
+const int kMaxTimes = 3;
 
-class NotificationService {
-  static final FlutterLocalNotificationsPlugin _notifications =
-      FlutterLocalNotificationsPlugin();
+/// 새로 켜는 사람의 기본 시각(분). 08:00
+const List<int> kDefaultTimes = [480];
 
-  static const String _channelId = 'daily_reminder';
-  static const String _channelName = 'Daily Life Reminder';
+/// 1.0.x 에서 알림을 켜 둔 사람의 시각. 08:00, 13:00, 18:00
+const List<int> kLegacyTimes = [480, 780, 1080];
 
-  // 다국어 동기부여 메시지
-  static List<String> getMotivationalMessages(AppLocalizations l10n) {
-    return [
-      l10n.notificationMessage1,
-      l10n.notificationMessage2,
-      l10n.notificationMessage3,
-      l10n.notificationMessage4,
-      l10n.notificationMessage5,
-      l10n.notificationMessage6,
-      l10n.notificationMessage7,
-      l10n.notificationMessage8,
+class PlannedNotification {
+  const PlannedNotification(this.id, this.at, this.body);
+  final int id;
+  final DateTime at;
+  final String body;
+}
+
+List<String> quotesOf(AppLocalizations l) => [
+      l.quote1, l.quote2, l.quote3, l.quote4, l.quote5, //
+      l.quote6, l.quote7, l.quote8, l.quote9, l.quote10,
+      l.quote11, l.quote12, l.quote13, l.quote14, l.quote15,
     ];
-  }
 
-  // === 초기화 ===
-  static Future<void> initialize() async {
-    try {
-      tz.initializeTimeZones();
-      await _configureLocalTimeZone();
+String milestoneText(AppLocalizations l, Milestone m) {
+  final n = NumberFormat.decimalPattern(l.localeName).format(m.value);
+  return m.isWeeks ? l.milestoneWeeks(n) : l.milestoneDays(n);
+}
 
-      const AndroidInitializationSettings androidSettings =
-          AndroidInitializationSettings('@mipmap/ic_launcher');
+/// 예약할 알림 목록을 만든다(순수 함수).
+List<PlannedNotification> planNotifications(
+    AppLocalizations l, DateTime birth, List<int> times, DateTime now) {
+  final quotes = quotesOf(l);
+  final nf = NumberFormat.decimalPattern(l.localeName);
+  final pct = NumberFormat('0.0', l.localeName);
+  final sorted = [...times]..sort();
+  int n = 0; // 지금까지 만든 개수. 숫자 문구 둘, 명언 하나 순서로 돌린다.
 
-      const DarwinInitializationSettings iosSettings =
-          DarwinInitializationSettings(
-        requestAlertPermission: true,
-        requestBadgePermission: true,
-        requestSoundPermission: true,
-      );
-
-      const InitializationSettings settings = InitializationSettings(
-        android: androidSettings,
-        iOS: iosSettings,
-      );
-
-      await _notifications.initialize(settings);
-    } catch (e) {
-      print('알림 서비스 초기화 실패: $e');
-      // 초기화 실패해도 앱은 계속 실행
+  String bodyFor(DateTime at) {
+    final s = LifeStats(birth, at);
+    final i = n++;
+    if (i % 3 == 2) return quotes[(daysBetween(DateTime(2026), now) + i ~/ 3) % quotes.length];
+    switch ((i - i ~/ 3) % 5) {
+      case 0:
+        return l.notifYearPct(pct.format(s.yearPercent));
+      case 1:
+        return l.notifDaysLived(nf.format(s.daysLived));
+      case 2:
+        return l.notifYearLeft(nf.format(s.daysInYear - s.dayOfYear));
+      case 3:
+        // 100년을 넘긴 사람에게 "0일 남았다"를 보내지 않는다.
+        return s.daysLeft > 0
+            ? l.notifTo100(nf.format(s.daysLeft))
+            : l.notifDaysLived(nf.format(s.daysLived));
+      default:
+        final left = daysBetween(at, DateTime(at.year, at.month + 1));
+        return l.notifMonthLeft(nf.format(left));
     }
   }
 
-  /// tz.local 을 기기 시간대로 맞춘다.
-  ///
-  /// ★ 이걸 빠뜨리면 알림이 통째로 엉뚱한 시간에 울린다.
-  /// timezone 패키지의 initializeTimeZones()는 tz.local 을 **UTC로** 초기화한다
-  /// (timezone/lib/src/env.dart 의 initializeDatabase 가 `_local = _UTC`).
-  /// 그 상태로 8시를 예약하면 08:00 UTC = 한국 17시에 울린다.
-  /// 실제로 이 앱이 그 상태로 출시돼 있었다.
-  static Future<void> _configureLocalTimeZone() async {
+  final out = <PlannedNotification>[];
+  DateTime at(int day, int minute) =>
+      DateTime(now.year, now.month, now.day + day, minute ~/ 60, minute % 60);
+
+  // 기념일은 그 전날과 당일의 첫 알림을 대신한다.
+  final special = <String, String>{};
+  for (final m in upcomingMilestones(birth, now)) {
+    final d = daysBetween(now, m.date);
+    special['$d'] = l.notifMilestoneToday(milestoneText(l, m));
+    if (d > 0) special.putIfAbsent('${d - 1}', () => l.notifMilestoneSoon(milestoneText(l, m)));
+  }
+
+  final last = kDailyDays + kWeeklyCount * 7;
+  for (int day = 0; day <= last; day++) {
+    final daily = day < kDailyDays;
+    final weekly = !daily && (day - kDailyDays) % 7 == 6;
+    for (int k = 0; k < sorted.length; k++) {
+      final msg = k == 0 ? special['$day'] : null;
+      if (!daily && !(k == 0 && (weekly || msg != null))) continue;
+      final when = at(day, sorted[k]);
+      if (!when.isAfter(now)) continue;
+      out.add(PlannedNotification(100 + day * kMaxTimes + k, when, msg ?? bodyFor(when)));
+    }
+  }
+  return out;
+}
+
+class NotificationService {
+  static final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
+  static Future<void>? _ready;
+  static Future<void> _queue = Future.value();
+
+  /// 알림을 눌러 앱을 열었을 때 불린다.
+  static VoidCallback? onOpened;
+
+  static Future<void> initialize() => _ready ??= _initialize();
+
+  static Future<void> _initialize() async {
+    tz.initializeTimeZones();
     try {
-      // flutter_timezone 5.x 는 TimezoneInfo 를 준다. IANA 식별자만 쓴다.
       final info = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(info.identifier));
     } catch (e) {
-      // 시간대 이름을 못 읽으면 tz.local 은 UTC로 남는다.
-      // 그래도 첫 발송 시각은 어긋나지 않는다 — nextInstanceOfTime 이
-      // 기기 로컬 DateTime 으로 절대시각을 잡고 변환하기 때문.
-      print('기기 시간대 확인 실패, UTC로 진행: $e');
+      // 시간대 이름을 못 읽어도 발송 시각은 기기 로컬 DateTime 으로 잡아서 맞는다.
+      debugPrint('시간대 확인 실패: $e');
     }
-  }
-
-  // === 권한 요청 ===
-  static Future<void> requestPermissions() async {
-    await _notifications
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()
-        ?.requestNotificationsPermission();
-
-    await _notifications
-        .resolvePlatformSpecificImplementation<
-            IOSFlutterLocalNotificationsPlugin>()
-        ?.requestPermissions(alert: true, badge: true, sound: true);
-  }
-
-  // === 매일 반복 알림 예약 ===
-  //
-  // 같은 메시지가 매일 똑같이 뜨지 않도록, 앱을 열 때마다 다시 예약한다
-  // (matchDateTimeComponents.time 은 예약 당시의 제목·본문을 그대로 반복한다).
-  static Future<void> scheduleDaily(AppLocalizations l10n) async {
-    final messages = getMotivationalMessages(l10n);
-    // 세 알림이 같은 문구가 되지 않게 서로 다른 메시지를 뽑는다.
-    final picked = List<String>.from(messages)..shuffle(Random());
-
-    await cancelAllNotifications();
-
-    for (int i = 0; i < kNotificationHours.length; i++) {
-      final hour = kNotificationHours[i];
-      final details = NotificationDetails(
-        android: AndroidNotificationDetails(
-          _channelId,
-          _channelName,
-          channelDescription: 'Daily life reminder notifications',
-          importance: Importance.high,
-          priority: Priority.high,
-          icon: '@mipmap/ic_launcher',
-        ),
-        iOS: const DarwinNotificationDetails(
-          presentAlert: true,
-          presentBadge: true,
-          presentSound: true,
-        ),
-      );
-
-      try {
-        await _notifications.zonedSchedule(
-          i + 1,
-          l10n.appTitle,
-          picked[i % picked.length],
-          nextInstanceOfTime(hour, 0),
-          details,
-          // ★ exact(기본값)이 아니라 inexact 를 쓴다.
-          // exact 는 SCHEDULE_EXACT_ALARM/USE_EXACT_ALARM 을 요구하는데,
-          // USE_EXACT_ALARM 은 Play가 알람시계·캘린더 앱에만 허용하는
-          // 제한 권한이라 이런 리마인더 앱이 달고 있으면 정책 리스크가 된다.
-          // 하루 3번 동기부여 알림에 분 단위 정확도는 필요 없다.
-          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-          uiLocalNotificationDateInterpretation:
-              UILocalNotificationDateInterpretation.absoluteTime,
-          matchDateTimeComponents: DateTimeComponents.time,
-        );
-      } catch (e) {
-        // 한 슬롯이 실패해도 나머지는 예약한다.
-        // (예전 구현은 여기서 통째로 빠져나가 3개 중 1개만 걸렸다.)
-        print('알림 예약 실패 ($hour시): $e');
-      }
-    }
-  }
-
-  /// 알림이 켜져 있을 때만 다시 예약한다. 앱 시작 시 호출해 문구를 갱신한다.
-  static Future<void> refreshIfEnabled(
-      AppLocalizations l10n, bool enabled) async {
-    if (!enabled) return;
-    await scheduleDaily(l10n);
-  }
-
-  // === 다음 발송 시각 ===
-  //
-  // 기기 로컬 DateTime 으로 "다음 hour시 minute분"이라는 **절대 시각**을 먼저 정하고,
-  // 그걸 tz.local 표현으로 변환한다. tz.local 설정이 실패해 UTC로 남아 있어도
-  // 첫 발송 시각만큼은 사용자가 기대한 시계 시각에 맞는다.
-  static tz.TZDateTime nextInstanceOfTime(int hour, int minute,
-      {DateTime? now}) {
-    final DateTime current = now ?? DateTime.now();
-    DateTime target = DateTime(
-        current.year, current.month, current.day, hour, minute);
-
-    if (!target.isAfter(current)) {
-      target = target.add(const Duration(days: 1));
-    }
-
-    return tz.TZDateTime.from(target, tz.local);
-  }
-
-  // === 즉시 테스트 알림 ===
-  static Future<void> sendTestNotification(AppLocalizations l10n) async {
-    final messages = getMotivationalMessages(l10n);
-    final message = messages[Random().nextInt(messages.length)];
-
-    await _notifications.show(
-      999,
-      '${l10n.appTitle} (Test)',
-      '$message\n\n${l10n.notificationEnabled}',
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'test_notification',
-          'Test Notification',
-          channelDescription: 'For testing notifications',
-          importance: Importance.high,
-          priority: Priority.high,
-          icon: '@mipmap/ic_launcher',
-        ),
-        iOS: DarwinNotificationDetails(
-          presentAlert: true,
-          presentBadge: true,
-          presentSound: true,
+    await _plugin.initialize(
+      const InitializationSettings(
+        android: AndroidInitializationSettings('ic_stat_timer'),
+        // 권한은 사용자가 알림을 켤 때만 묻는다.
+        iOS: DarwinInitializationSettings(
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
         ),
       ),
+      onDidReceiveNotificationResponse: (_) => onOpened?.call(),
     );
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    if (launch?.didNotificationLaunchApp ?? false) onOpened?.call();
   }
 
-  // === 전체 취소 ===
-  static Future<void> cancelAllNotifications() async {
-    await _notifications.cancelAll();
+  /// 권한을 묻고 허용 여부를 돌려준다.
+  static Future<bool> requestPermission() async {
+    await initialize();
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    if (android != null) {
+      return await android.requestNotificationsPermission() ?? false;
+    }
+    final ios = _plugin.resolvePlatformSpecificImplementation<
+        IOSFlutterLocalNotificationsPlugin>();
+    return await ios?.requestPermissions(alert: true, badge: true, sound: true) ?? false;
   }
+
+  /// 예약을 [plan] 과 같게 맞춘다. 같은 번호는 덮어쓰고, 남는 것만 지운다.
+  /// 전부 지우고 다시 거는 방식은 도중에 앱이 꺼지면 알림이 사라져서 쓰지 않는다.
+  static Future<void> sync(AppLocalizations l, List<PlannedNotification> plan) =>
+      _queue = _queue.catchError((_) {}).then((_) => _sync(l, plan));
+
+  static Future<void> _sync(AppLocalizations l, List<PlannedNotification> plan) async {
+    await initialize();
+    final keep = plan.map((p) => p.id).toSet();
+    for (final p in plan) {
+      await _plugin.zonedSchedule(
+        p.id,
+        l.appTitle,
+        p.body,
+        tz.TZDateTime.from(p.at, tz.local),
+        const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'daily_reminder',
+            'Daily Life Reminder',
+            icon: 'ic_stat_timer',
+          ),
+          iOS: DarwinNotificationDetails(),
+        ),
+        // 정확 알람 권한은 알람시계 앱용 제한 권한이라 쓰지 않는다.
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        uiLocalNotificationDateInterpretation:
+            UILocalNotificationDateInterpretation.absoluteTime,
+      );
+    }
+    for (final r in await _plugin.pendingNotificationRequests()) {
+      if (!keep.contains(r.id)) await _plugin.cancel(r.id);
+    }
+  }
+
+  static Future<void> cancelAll(AppLocalizations l) => sync(l, const []);
 }

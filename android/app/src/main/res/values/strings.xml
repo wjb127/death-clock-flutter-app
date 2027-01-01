@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">남은수명계산기</string>
-</resources> 
+    <string name="widget_label">100세까지 남은 날</string>
+    <string name="widget_empty">생일을 입력해 주세요</string>
+    <string name="widget_description">100세까지 남은 날을 매일 보여 줘요</string>
+</resources>

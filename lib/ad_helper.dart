@@ -42,23 +42,4 @@ class AdHelper {
       throw UnsupportedError('지원하지 않는 플랫폼입니다');
     }
   }
-
-  // === 보상형 광고 단위 ID ===
-  static String get rewardedAdUnitId {
-    if (Platform.isAndroid) {
-      // 🚀 실제 출시용 (AdMob에서 생성한 실제 ID)
-      return 'ca-app-pub-1234567890123456/1234567894'; // 실제 Android 보상형 광고
-      
-      // 🧪 테스트용 (개발 시에만 사용)
-      // return 'ca-app-pub-3940256099942544/5224354917'; // Android 테스트 보상형 광고
-    } else if (Platform.isIOS) {
-      // 🚀 실제 출시용 (AdMob에서 생성한 실제 ID)
-      return 'ca-app-pub-1234567890123456/1234567895'; // 실제 iOS 보상형 광고
-      
-      // 🧪 테스트용 (개발 시에만 사용)
-      // return 'ca-app-pub-3940256099942544/1712485313'; // iOS 테스트 보상형 광고
-    } else {
-      throw UnsupportedError('지원하지 않는 플랫폼입니다');
-    }
-  }
 }

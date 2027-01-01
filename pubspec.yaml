@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.9+11
+version: 1.1.0+12
 
 environment:
   sdk: ^3.6.0
@@ -46,6 +46,7 @@ dependencies:
   firebase_core: ^3.10.1
   firebase_analytics: ^11.4.1
   in_app_review: ^2.0.10
+  intl: any
 
 dev_dependencies:
   flutter_test:
@@ -71,6 +72,35 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  assets:
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: LTSans
+      fonts:
+        - asset: assets/fonts/LTSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/LTSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/LTSans-ExtraBold.ttf
+          weight: 800
+    - family: LTPoster
+      fonts:
+        - asset: assets/fonts/LTPoster.ttf
+    - family: LTBoard
+      fonts:
+        - asset: assets/fonts/LTBoard.ttf
+    - family: LTSerif
+      fonts:
+        - asset: assets/fonts/LTSerif.ttf
+    - family: LTDay
+      fonts:
+        - asset: assets/fonts/LTDay.ttf
+    - family: LTNumber
+      fonts:
+        - asset: assets/fonts/LTNumber.ttf
+    - family: LTFlap
+      fonts:
+        - asset: assets/fonts/LTFlap.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

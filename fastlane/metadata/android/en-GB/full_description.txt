@@ -6,8 +6,12 @@ What you get
 • A live countdown to age 100, down to the second
 • A life-progress bar that shows how far along you are
 • A short line of motivation, with another one a tap away
-• Optional reminders three times a day (8 AM, 1 PM, 6 PM)
-• Share your countdown with friends
+• Six themes: black and red, one big number, life as a day, departure board, tree rings, white paper
+• A home screen widget that shows your days left without opening the app
+• Optional reminders, one to three a day, at times you choose
+• A heads-up before milestones such as day 10,000
+• Try a family member's birthday without saving it
+• Share your countdown as an image in your theme
 
 Why people use it
 Watching the seconds move is a quiet nudge to spend today on what matters. A calm memento mori and life clock, without the doom.

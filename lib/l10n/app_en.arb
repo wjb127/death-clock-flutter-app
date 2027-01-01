@@ -4,10 +4,6 @@
   "@appTitle": {
     "description": "The title of the application"
   },
-  "appSubtitle": "Life Timer",
-  "@appSubtitle": {
-    "description": "The subtitle of the application"
-  },
   "settings": "Settings",
   "@settings": {
     "description": "Settings menu title"
@@ -46,29 +42,17 @@
   "@seconds": {
     "description": "Time unit: seconds"
   },
-  "dailyNotifications": "3 Daily Notifications (8AM, 1PM, 6PM)",
-  "@dailyNotifications": {
-    "description": "Daily notifications setting"
-  },
-  "notificationEnabled": "Daily notifications set for 8AM, 1PM, and 6PM! 🔔",
-  "@notificationEnabled": {
-    "description": "Message when notifications are enabled"
-  },
   "notificationDisabled": "Notifications disabled.",
   "@notificationDisabled": {
     "description": "Message when notifications are disabled"
   },
-  "shareLifeStats": "Share Life Stats",
+  "shareLifeStats": "Share",
   "@shareLifeStats": {
     "description": "Button to share life statistics"
   },
   "viewOtherQuote": "View Other Quote",
   "@viewOtherQuote": {
     "description": "Button to view another motivational quote"
-  },
-  "birthday": "Birthday",
-  "@birthday": {
-    "description": "Label for birthday"
   },
   "shareMessage": "⏰ My Life Timer\n\n📅 Birthday: {birthday}\n⏳ Time left: {remainingTime}\n📊 Life progress: {progress}%\n💭 \"{quote}\"\n\nCheck your own time left 👉 {link}",
   "@shareMessage": {
@@ -123,50 +107,231 @@
   "quote15": "The day you wasted today is the tomorrow someone prayed for.",
   "todayRemaining": "Left Today",
   "yearProgress": "Year Progress",
-  "enableDailyPromptTitle": "Get gentle reminders 3 times a day?",
+  "enableDailyPromptTitle": "Get one reminder about your time each day?",
   "enableDailyPromptAction": "Turn On",
-  "notificationMessage1": "⏰ Check your remaining life and wake up!",
-  "@notificationMessage1": {
-    "description": "Notification message 1"
-  },
-  "notificationMessage2": "💀 Time doesn't wait. Check now!",
-  "@notificationMessage2": {
-    "description": "Notification message 2"
-  },
-  "notificationMessage3": "⚡ Every moment is precious. Check your remaining time!",
-  "@notificationMessage3": {
-    "description": "Notification message 3"
-  },
-  "notificationMessage4": "🔥 Life is short. Make today meaningful!",
-  "@notificationMessage4": {
-    "description": "Notification message 4"
-  },
-  "notificationMessage5": "💎 Time is your most precious asset. Check it!",
-  "@notificationMessage5": {
-    "description": "Notification message 5"
-  },
-  "notificationMessage6": "🚀 Run towards your goals. Check your remaining time!",
-  "@notificationMessage6": {
-    "description": "Notification message 6"
-  },
-  "notificationMessage7": "⭐ Cherish today too! Check your life timer",
-  "@notificationMessage7": {
-    "description": "Notification message 7"
-  },
-  "notificationMessage8": "🎯 First step of time management: Check remaining life",
-  "@notificationMessage8": {
-    "description": "Notification message 8"
-  },
-  "change": "Change",
-  "showRemainingLife": "Show remaining time",
   "close": "Close",
-  "@change": {
-    "description": "Button to change the selected birthday"
-  },
-  "@showRemainingLife": {
-    "description": "Button to reveal the remaining life countdown"
-  },
   "@close": {
     "description": "Close button for dialogs"
-  }
+  },
+  "weeksLeftBig": "{n} weeks left",
+  "@weeksLeftBig": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "weeksLivedSub": "{n} weeks lived so far",
+  "@weeksLivedSub": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "yearDaysBig": "{n} days left",
+  "@yearDaysBig": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "dotIsDay": "One dot is one day",
+  "todayBig": "{h}h {m}m left",
+  "@todayBig": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "dotIsTenMin": "One dot is 10 minutes",
+  "tabLife": "Life",
+  "tabYear": "This year",
+  "tabToday": "Today",
+  "age0": "Age 0",
+  "age100": "Age 100",
+  "jan1": "Jan 1",
+  "dec31": "Dec 31",
+  "unitDaysLeft": "days left",
+  "unitHoursLeft": "hours left",
+  "unitMinutesLeft": "minutes left",
+  "tapToChangeUnit": "Tap the number to change units",
+  "dayAsk": "If life were one day",
+  "dayDawn": "age {age} is before dawn",
+  "@dayDawn": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "dayMorning": "age {age} is the morning",
+  "@dayMorning": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "dayAfternoon": "age {age} is the afternoon",
+  "@dayAfternoon": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "dayEvening": "age {age} is the evening",
+  "@dayEvening": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "bornLabel": "Born",
+  "timeLeftLabel": "Time left",
+  "until100": "Until age 100",
+  "departed": "Departed {date}",
+  "@departed": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "untilMidnight": "Until midnight",
+  "ringsBig": "{n} more rings\ncan still grow",
+  "@ringsBig": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "over100": "Beyond 100 years",
+  "themeTitle": "Choose a theme",
+  "themeDots": "Black and red",
+  "themeRed": "All red",
+  "themeDay": "Life as a day",
+  "themeBoard": "Departure board",
+  "themeRings": "Tree rings",
+  "themePaper": "White paper",
+  "startSub": "See the time left until age 100. Your birthday stays on this phone.",
+  "startButton": "Enter birthday",
+  "changeBirthday": "Change birthday",
+  "futureDate": "Pick a date that is not in the future",
+  "nextMilestone": "Next milestone",
+  "milestoneDays": "Day {n} of your life",
+  "@milestoneDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "milestoneWeeks": "Week {n} of your life",
+  "@milestoneWeeks": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "inDays": "in {n} days",
+  "@inDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "tomorrow": "tomorrow",
+  "familyTitle": "Try a family birthday",
+  "familySub": "This birthday is not saved",
+  "otherBirthday": "Try another",
+  "shareAsImage": "Share as image",
+  "shareAsText": "Share as text",
+  "shareCaption": "I counted the time I have left.\n{link}",
+  "@shareCaption": {
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSetting": "Daily reminder",
+  "notifTimes": "Reminder times",
+  "notifAddTime": "Add a time",
+  "notifRemoveTime": "Remove this time",
+  "notifOn": "Reminder is on",
+  "notifDenied": "Allow notifications for this app in your phone settings",
+  "notifYearPct": "{n}% of this year has passed",
+  "@notifYearPct": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDaysLived": "Today is day {n} of your life",
+  "@notifDaysLived": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "notifYearLeft": "{n} days left this year",
+  "@notifYearLeft": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTo100": "{n} days until age 100",
+  "@notifTo100": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMonthLeft": "{n} days left this month",
+  "@notifMonthLeft": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMilestoneToday": "Today: {what}",
+  "@notifMilestoneToday": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMilestoneSoon": "Tomorrow: {what}",
+  "@notifMilestoneSoon": {
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetAdd": "Add home screen widget",
+  "widgetSub": "The days left update every day",
+  "widgetManual": "Long-press your home screen and pick this app under Widgets",
+  "analyticsSetting": "Send usage data",
+  "analyticsSub": "Used only to improve the app. Your birthday is never sent.",
+  "adPrivacy": "Ad privacy choices",
+  "licenses": "Open source licenses"
 }

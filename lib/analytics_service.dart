@@ -1,30 +1,35 @@
-// Firebase Analytics 행동 추적 래퍼
-// google-services.json 이 없는 환경이나 초기화 실패 시에도 앱 동작에 영향을 주지 않는다.
+// 사용 기록(Firebase Analytics) 래퍼.
+// 설정 파일이 없거나 초기화에 실패해도 앱 동작에는 영향을 주지 않는다.
+// 생일이나 생일에서 계산한 값은 보내지 않는다.
 
-import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
+import 'package:firebase_core/firebase_core.dart';
 
 class AnalyticsService {
-  static bool _ready = false;
+  static Future<bool>? _ready;
 
-  static Future<void> initialize() async {
+  static Future<bool> initialize() => _ready ??= _init();
+
+  static Future<bool> _init() async {
     try {
       await Firebase.initializeApp();
-      _ready = true;
-    } catch (e) {
-      _ready = false;
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
-  static Future<void> log(String name, [Map<String, Object>? params]) async {
-    if (!_ready) return;
+  static Future<void> setEnabled(bool enabled) async {
+    if (!await initialize()) return;
     try {
-      await FirebaseAnalytics.instance.logEvent(
-        name: name,
-        parameters: params,
-      );
-    } catch (_) {
-      // 추적 오류는 앱 UX를 방해하지 않도록 무시
-    }
+      await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(enabled);
+    } catch (_) {}
+  }
+
+  static Future<void> log(String name, [Map<String, Object>? params]) async {
+    if (!await initialize()) return;
+    try {
+      await FirebaseAnalytics.instance.logEvent(name: name, parameters: params);
+    } catch (_) {}
   }
 }

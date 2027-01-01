@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Life Timer</string>
-</resources> 
+    <string name="widget_label">Days until age 100</string>
+    <string name="widget_empty">Enter your birthday</string>
+    <string name="widget_description">Shows the days left until age 100</string>
+</resources>

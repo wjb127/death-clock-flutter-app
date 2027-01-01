@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Life Timer</string>
-</resources> 
+    <string name="widget_label">100歳までの日数</string>
+    <string name="widget_empty">誕生日を入力してください</string>
+    <string name="widget_description">100歳までの残り日数を毎日表示します</string>
+</resources>
