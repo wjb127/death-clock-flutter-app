@@ -49,7 +49,10 @@ xcrun altool --upload-app -f "<out>/Life Timer.ipa" -t ios --apiKey <key_id> --a
 # 이후 ASC API: 버전 생성 → 로컬라이제이션(ko·en-US·ja·de-DE) → 빌드 연결 → usesNonExemptEncryption=false → reviewSubmissions 제출
 
 # 사이트 (site/ 에서)
+# ★ 먼저 연결을 확인한다. 연결 없이 배포하면 폴더 이름과 같은 `site` 라는 다른 프로젝트를 덮어쓴다(2027-01-01 실제로 밟음)
+vercel link --yes --project life-timer-app --scope seungbeen-wis-projects
 vercel deploy --prod --yes && vercel alias set <배포 URL> lifetimer-app.vercel.app   # 커스텀 별칭은 자동 이동 안 함
+# 배포 뒤 `/`, `/privacy/`, `/app-ads.txt` 가 모두 200 인지 확인한다
 ```
 
 ## Xcode 27 함정 (이 맥은 iOS 27 SDK)
